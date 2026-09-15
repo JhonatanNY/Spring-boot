@@ -38,9 +38,12 @@ public class ProductServiceImpl implements ProductService {
     @Transactional
     @Override
     public Optional<Product> update(Long id, Product product) {
+
         Optional<Product> productOptional = repository.findById(id); 
         if(productOptional.isPresent()){
             Product productDb = productOptional.orElseThrow();
+            
+            productDb.setSku(product.getSku());
             productDb.setName(product.getName());
             productDb.setDescription(product.getDescription());
             productDb.setPrice(product.getPrice());
@@ -57,6 +60,12 @@ public class ProductServiceImpl implements ProductService {
             repository.delete(pro);
         });
         return productOptional;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public boolean existsBySku(String sku) {
+        return repository.existsBySku(sku);
     }
 
 
