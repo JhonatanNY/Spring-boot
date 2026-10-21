@@ -46,8 +46,8 @@ public class UserServiceImple implements UserService{
 
         user.setRoles(roles);
 
-        String
-        user.setPassword(null);
+        String passwordEncoded = passwordEncoder.encode( user.getPassword());
+        user.setPassword(passwordEncoded);
         return repository.save(user);
        
     }
