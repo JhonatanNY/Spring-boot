@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.example.app.springboot_crud.dto.ProductPatchDto;
 import com.example.app.springboot_crud.entities.Product;
 import com.example.app.springboot_crud.repositories.ProductRepository;
 
@@ -66,6 +67,39 @@ public class ProductServiceImpl implements ProductService {
     @Transactional(readOnly = true)
     public boolean existsBySku(String sku) {
         return repository.existsBySku(sku);
+    }
+
+    @Override
+    @Transactional
+    public Optional<Product> patch(Long id, ProductPatchDto productPatchDto) {
+
+        Optional<Product> productOptional = repository.findById(id);
+
+        if (productOptional.isPresent()) {
+
+            Product productDb = productOptional.orElseThrow();
+
+            if (productPatchDto.getSku() != null) {
+                productDb.setSku(productPatchDto.getSku());
+            }
+
+            if (productPatchDto.getName() != null) {
+                
+                productDb.setName(productPatchDto.getName());
+            }
+
+            if (productPatchDto.getPrice() != null) {
+                productDb.setPrice(productPatchDto.getPrice());
+            }
+
+            if (productPatchDto.getDescription() != null) {
+                productDb.setDescription(productPatchDto.getDescription());
+            }
+
+            return Optional.of(repository.save(productDb));
+        }
+
+        return productOptional;
     }
 
 

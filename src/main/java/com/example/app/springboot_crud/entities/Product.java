@@ -2,6 +2,7 @@ package com.example.app.springboot_crud.entities;
 
 import com.example.app.springboot_crud.validation.IsExistsDb;
 import com.example.app.springboot_crud.validation.IsRequired;
+import com.example.app.springboot_crud.validation.ValidationGroups;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -22,11 +23,11 @@ public class Product {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     
-    @IsRequired
-    @IsExistsDb
+    @IsRequired(groups = ValidationGroups.Create.class)
+    @IsExistsDb(groups = ValidationGroups.Create.class)
     private String sku;
-    @IsRequired(message = "{IsRequired.product.name}")
-    @Size(min=3,max=20)
+    @IsRequired(groups = { ValidationGroups.Create.class, ValidationGroups.Update.class }, message = "{IsRequired.product.name}")
+    @Size(min = 3, max = 20, groups = { ValidationGroups.Create.class, ValidationGroups.Update.class })
     private String name;
     @Min(value = 500, message ="{Min.producto.price}")
     @NotNull(message="{NotNull.producto.price}")

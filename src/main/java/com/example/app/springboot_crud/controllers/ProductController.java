@@ -8,15 +8,19 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.app.springboot_crud.ProductValidation;
+import com.example.app.springboot_crud.dto.ProductPatchDto;
 import com.example.app.springboot_crud.entities.Product;
 import com.example.app.springboot_crud.services.ProductService;
+import com.example.app.springboot_crud.validation.ValidationGroups;
 
 import jakarta.validation.Valid;
 
@@ -52,7 +56,7 @@ public class ProductController {
     }
 
     @PostMapping()
-    public ResponseEntity<?> create(@Valid @RequestBody Product product, BindingResult result) {
+    public ResponseEntity<?> create(@Validated(ValidationGroups.Create.class) @RequestBody Product product, BindingResult result) {
         // validation.validate(product, result);
         if(result.hasFieldErrors()){
             return validation(result);
@@ -63,7 +67,7 @@ public class ProductController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> update(@Valid @RequestBody Product product, BindingResult result, @PathVariable Long id){
+    public ResponseEntity<?> update(@Validated(ValidationGroups.Update.class) @RequestBody Product product, BindingResult result, @PathVariable Long id){
         //validation.validate(product, result);
 
         if(result.hasFieldErrors()){
@@ -77,6 +81,22 @@ public class ProductController {
 
         return ResponseEntity.notFound().build();
 
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<?> patch(@Valid @RequestBody ProductPatchDto productPatchDto, BindingResult result, @PathVariable Long id) {
+
+        if (result.hasFieldErrors()) {
+            return validation(result);
+        }
+
+        Optional<Product> productOptional = service.patch(id, productPatchDto);
+
+        if (productOptional.isPresent()) {
+            return ResponseEntity.ok(productOptional.orElseThrow());
+        }
+
+        return ResponseEntity.notFound().build();
     }
 
     @DeleteMapping("/{id}")

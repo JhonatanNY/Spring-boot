@@ -3,6 +3,7 @@ package com.example.app.springboot_crud.services;
 import java.util.List;
 import java.util.Optional;
 
+import com.example.app.springboot_crud.dto.ProductPatchDto;
 import com.example.app.springboot_crud.entities.Product;
 
 public interface ProductService {
@@ -13,5 +14,6 @@ public interface ProductService {
     Optional<Product> update(Long id, Product product);
     Optional<Product> delete(Long id);
     boolean existsBySku(String sku);
+    Optional<Product> patch(Long id, ProductPatchDto productPatchDto);
 
 }
