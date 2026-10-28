@@ -52,4 +52,9 @@ public class UserServiceImple implements UserService{
        
     }
 
+    @Override
+    public boolean existsByUsername(String username) {
+        return repository.existsByUsername(username);
+    }
+
 }

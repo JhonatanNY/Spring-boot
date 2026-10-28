@@ -1,6 +1,12 @@
 package com.example.app.springboot_crud.entities;
 
+import java.util.ArrayList;
 import java.util.List;
+
+import com.example.app.springboot_crud.validation.ExistsByUsername;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -10,6 +16,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import jakarta.persistence.Transient;
 import jakarta.persistence.UniqueConstraint;
@@ -23,14 +30,18 @@ public class User {
     @Id 
     @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long id;
-
+    
+    @ExistsByUsername
     @Column (unique = true)
     @NotBlank 
     @Size(min = 4, max = 12) 
     private String username;
     @NotBlank
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)// WRITE_ONLY se entiende desde el punto de vista del objeto Java: se puede “escribir” en él (desde el JSON que llega), pero no “leer” de él para generar el JSON.
+    // @JsonIgnore 
     private String password;
 
+    @JsonIgnoreProperties({"users","handler", "hibernateLazyInitializer"}) // {"users"} indica que, al serializar cada objeto Role que aparece dentro de User.roles, Jackson debe ignorar su propiedad users.
     @ManyToMany 
     @JoinTable(
         name = "users_roles",
@@ -39,8 +50,28 @@ public class User {
         uniqueConstraints = { @UniqueConstraint(columnNames = {"user_id","role_id"})}  
     )
     private List<Role> roles;
+
+    public User() {
+        this.roles = new ArrayList<>();
+    }
+
+    private boolean enabled;
+
+    @PrePersist 
+    public void prePersist(){
+        enabled = true;
+    }
     
+    public boolean isEnabled() {
+        return enabled;
+    }
+
+    public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+    }
+
     @Transient 
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private boolean admin;
 
     public boolean isAdmin() {
@@ -82,5 +113,38 @@ public class User {
     public void setRoles(List<Role> roles) {
         this.roles = roles;
     }
+
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((id == null) ? 0 : id.hashCode());
+        result = prime * result + ((username == null) ? 0 : username.hashCode());
+        return result;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (obj == null)
+            return false;
+        if (getClass() != obj.getClass())
+            return false;
+        User other = (User) obj;
+        if (id == null) {
+            if (other.id != null)
+                return false;
+        } else if (!id.equals(other.id))
+            return false;
+        if (username == null) {
+            if (other.username != null)
+                return false;
+        } else if (!username.equals(other.username))
+            return false;
+        return true;
+    }
+
+    
 
 }
