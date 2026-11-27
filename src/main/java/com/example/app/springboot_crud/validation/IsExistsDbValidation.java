@@ -16,6 +16,10 @@ public class IsExistsDbValidation implements ConstraintValidator<IsExistsDb, Str
 
     @Override
     public boolean isValid(String value, ConstraintValidatorContext context) {
+
+        if(service == null){
+            return true;
+        }
         
         if (value == null || value.isBlank()) {
             return true;

@@ -1,57 +1,62 @@
-# Spring Boot CRUD - Products API
+# Spring Boot CRUD - API REST con Spring Security y JWT
 
-Proyecto desarrollado como parte de mi aprendizaje de **Spring Boot**.
+API REST desarrollada con Java y Spring Boot para administrar productos y usuarios. El proyecto implementa operaciones CRUD, validaciones personalizadas y un sistema de autenticación y autorización mediante Spring Security y JSON Web Token (JWT).
 
-La aplicación consiste en una API REST para la gestión de productos, implementando operaciones CRUD y validaciones de datos.
+## Tecnologías utilizadas
 
-## 🚀 Tecnologías utilizadas
+- Java
+- Spring Boot
+- Spring Security
+- Spring Data JPA
+- Hibernate
+- Jakarta Bean Validation
+- JWT (JSON Web Token)
+- BCrypt
+- Maven
+- Base de datos relacional
 
-* Java
-* Spring Boot
-* Spring Web
-* Spring Data JPA
-* Bean Validation
-* MySQL
-* Maven
-* Postman
+## Funcionalidades
 
-## 📌 Funcionalidades
+### Productos
 
-Actualmente el proyecto cuenta con:
+- Listar productos.
+- Consultar un producto por ID.
+- Registrar productos.
+- Actualizar productos mediante PUT.
+- Actualizar parcialmente productos mediante PATCH.
+- Eliminar productos.
+- Validar campos obligatorios, precios y SKU único.
 
-* Crear productos
-* Listar todos los productos
-* Obtener un producto por ID
-* Actualizar productos
-* Eliminar productos
-* Validación de datos recibidos mediante `@Valid`
-* Manejo de errores mediante `BindingResult`
-* Mensajes de validación personalizados
-* Validaciones mediante anotaciones como:
+### Usuarios y seguridad
 
-  * `@NotEmpty`
-  * `@NotBlank`
-  * `@NotNull`
-  * `@Size`
-  * `@Min`
-* Implementación de un validador personalizado utilizando `Validator` y `ValidationUtils`
-* Manejo de respuestas HTTP (`200`, `201`, `400`, `404`, etc.)
+- Registro de usuarios.
+- Validación de username único.
+- Codificación de contraseñas mediante BCrypt.
+- Autenticación mediante username y password.
+- Generación de JWT después de iniciar sesión.
+- Validación de tokens en solicitudes protegidas.
+- Administración de roles y permisos.
+- Autorización de endpoints según el rol del usuario.
 
+## Seguridad
 
-## ✅ Validaciones
+El proyecto utiliza Spring Security para controlar el acceso a los endpoints.
 
-Los productos cuentan con diferentes reglas de validación. Por ejemplo:
+Los roles implementados son:
 
-* El nombre es obligatorio.
-* El nombre debe tener entre 3 y 20 caracteres.
-* El precio no puede ser nulo.
-* El precio debe ser mayor o igual a 500.
-* La descripción es obligatoria.
+- `ROLE_USER`: usuario regular.
+- `ROLE_ADMIN`: administrador.
 
-Además de las validaciones mediante anotaciones, se implementó un **validador personalizado** con Spring para trabajar reglas adicionales.
+La autenticación se realiza mediante JWT. Después de iniciar sesión correctamente, el cliente recibe un token que debe enviar en las solicitudes protegidas utilizando la cabecera:
 
-## 🎯 Objetivo del proyecto
+`Authorization: Bearer <token>`
 
-El objetivo principal es poner en práctica los conceptos aprendidos en Spring Boot y desarrollar progresivamente una API REST utilizando buenas prácticas y diferentes características del ecosistema Spring.
+Las contraseñas se almacenan utilizando BCrypt, evitando guardar las contraseñas originales en la base de datos.
 
 
+Los endpoints de productos requieren autenticación y autorización según las reglas configuradas en Spring Security.
+
+
+## Objetivo del proyecto
+
+Proyecto desarrollado con fines de aprendizaje para practicar el desarrollo de APIs REST con Spring Boot, la persistencia de datos mediante JPA, la validación de información y la implementación de autenticación y autorización con Spring Security y JWT.

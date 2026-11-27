@@ -51,11 +51,15 @@ public class User {
     )
     private List<Role> roles;
 
+    @Transient // este campo no debe mapearse a ninguna columna de la tabla en la base de datos
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private boolean admin;
+
+    private boolean enabled;
+
     public User() {
         this.roles = new ArrayList<>();
     }
-
-    private boolean enabled;
 
     @PrePersist 
     public void prePersist(){
@@ -69,10 +73,6 @@ public class User {
     public void setEnabled(boolean enabled) {
         this.enabled = enabled;
     }
-
-    @Transient 
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    private boolean admin;
 
     public boolean isAdmin() {
         return admin;
